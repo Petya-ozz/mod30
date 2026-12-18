@@ -1,14 +1,16 @@
-from sqlalchemy.orm import DeclarativeBase, mapped_column, Mapped
-from sqlalchemy import String, Boolean, Integer, ForeignKey, DateTime, UniqueConstraint
-from typing import Optional
 from datetime import datetime
+from typing import Optional
+
+from sqlalchemy import Boolean, DateTime, ForeignKey, String, UniqueConstraint
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
 
 class Base(DeclarativeBase):
     pass
 
 
 class Client(Base):
-    __tablename__ = 'client'
+    __tablename__ = "client"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(50))
@@ -18,7 +20,7 @@ class Client(Base):
 
 
 class Parking(Base):
-    __tablename__ = 'parking'
+    __tablename__ = "parking"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     address: Mapped[str] = mapped_column(String(100))
@@ -28,14 +30,13 @@ class Parking(Base):
 
 
 class ClientParking(Base):
-    __tablename__ = 'client_parking'
+    __tablename__ = "client_parking"
     __table_args__ = (
-        UniqueConstraint('parking_id', 'client_id', name='unique_client_parking_id'),
+        UniqueConstraint("parking_id", "client_id", name="unique_client_parking_id"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    client_id: Mapped[Optional[int]] = mapped_column(ForeignKey('client.id'))
-    parking_id: Mapped[Optional[int]] = mapped_column(ForeignKey('parking.id'))
+    client_id: Mapped[Optional[int]] = mapped_column(ForeignKey("client.id"))
+    parking_id: Mapped[Optional[int]] = mapped_column(ForeignKey("parking.id"))
     time_in: Mapped[Optional[datetime]] = mapped_column(DateTime)
     time_out: Mapped[Optional[datetime]] = mapped_column(DateTime)
-

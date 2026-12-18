@@ -1,25 +1,31 @@
-import pytest
-from .app import create_app, db as _db
-from .database import Client, Parking, ClientParking
 from datetime import datetime, timezone
+
+import pytest
+
+from .app import create_app
+from .app import db as _db
+from .database import Client, ClientParking, Parking
+
 
 @pytest.fixture
 def app():
-    _app = create_app({
-        'TESTING': True,
-        'SQLALCHEMY_DATABASE_URI': 'sqlite://',
-    })
+    _app = create_app(
+        {
+            "TESTING": True,
+            "SQLALCHEMY_DATABASE_URI": "sqlite://",
+        }
+    )
 
     with _app.app_context():
         _db.create_all()
         client = Client(
-            name='ivan',
-            surname='podmyshkin',
-            credit_card='48240000',
-            car_number='777',
+            name="ivan",
+            surname="podmyshkin",
+            credit_card="48240000",
+            car_number="777",
         )
         parking = Parking(
-            address='capucino',
+            address="capucino",
             opened=True,
             count_places=100,
             count_available_places=100,
